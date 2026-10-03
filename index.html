@@ -330,9 +330,8 @@
       transition: background 0.2s !important;
     }
     #shop .shopify-buy__btn:hover { background: var(--mid-purple) !important; }
-    /* Hide unwanted variant selectors by label */
-    #shop .shopify-buy__option-select-wrapper:has(label[data-option="Double side"]),
-    #shop .shopify-buy__option-select-wrapper:has(label[data-option="Additional technique"]) { display: none !important; }
+    /* Hide unwanted variant selectors — JS handles it dynamically, CSS as backup */
+    #product-component-1791035263395 .shopify-buy__option-select-wrapper:not(:last-of-type) { display: none !important; }
 
     /* ─── COMMISSION MODAL ─── */
     .modal-overlay {
@@ -863,6 +862,10 @@
         el.innerHTML = val;
       });
       updatePlaceholders();
+      // Switch Shopify product price display
+      if (window.shopifyNode) {
+        convertPricesToHUF(window.shopifyNode, lang === 'hu');
+      }
     }
     // Screenshot slider
     let slideIndex = 0;
@@ -889,36 +892,77 @@
   </script>
   <!-- SHOPIFY BUY BUTTON -->
   <script type="text/javascript">
+  // Hide non-Size variant options as soon as they appear in the DOM
+  function hideNonSizeOptions(root) {
+    var labels = root.querySelectorAll('.shopify-buy__option-select__label, .shopify-buy__option-select-header');
+    labels.forEach(function(label) {
+      var text = label.textContent.trim();
+      if (text !== 'Size') {
+        // walk up to the wrapping block and hide it
+        var el = label;
+        for (var i = 0; i < 4; i++) {
+          if (!el.parentElement) break;
+          el = el.parentElement;
+          if (el.classList.contains('shopify-buy__option-select-wrapper') ||
+              el.classList.contains('shopify-buy__product__variant-selectors') ||
+              el.tagName === 'FIELDSET') {
+            el.style.setProperty('display', 'none', 'important');
+            break;
+          }
+        }
+        label.parentElement && (label.parentElement.style.setProperty('display','none','important'));
+      }
+    });
+  }
+
+  // Convert $X.XX price text to HUF on the product card
+  function convertPricesToHUF(root, toHUF) {
+    var priceEls = root.querySelectorAll('.shopify-buy__product__price, .shopify-buy__pricing, [class*="price"]');
+    priceEls.forEach(function(el) {
+      var text = el.textContent.trim();
+      if (toHUF) {
+        // store original USD if not stored yet
+        if (!el.dataset.usd) el.dataset.usd = text;
+        var match = el.dataset.usd.match(/\$?([\d,.]+)/);
+        if (match) {
+          var usd = parseFloat(match[1].replace(',',''));
+          var huf = Math.round(usd * 310 / 500) * 500;
+          el.textContent = huf.toLocaleString('hu-HU') + ' Ft';
+        }
+      } else {
+        if (el.dataset.usd) el.textContent = el.dataset.usd;
+      }
+    });
+  }
+
   (function () {
     var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
     if (window.ShopifyBuy) {
       if (window.ShopifyBuy.UI) { ShopifyBuyInit(); } else { loadScript(); }
     } else { loadScript(); }
+
     function loadScript() {
       var script = document.createElement('script');
-      script.async = true;
-      script.src = scriptURL;
+      script.async = true; script.src = scriptURL;
       (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(script);
       script.onload = ShopifyBuyInit;
     }
+
     function ShopifyBuyInit() {
       var client = ShopifyBuy.buildClient({
         domain: 'wekdfi-9e.myshopify.com',
         storefrontAccessToken: '7759c16b7d5db4c56913742699cbdce3',
       });
       ShopifyBuy.UI.onReady(client).then(function (ui) {
+        var node = document.getElementById('product-component-1791035263395');
         ui.createComponent('product', {
           id: '16606122574214',
-          node: document.getElementById('product-component-1791035263395'),
+          node: node,
           moneyFormat: '%24%7B%7Bamount%7D%7D',
           options: {
             "product": {
               "styles": {
-                "product": {
-                  "max-width": "100%",
-                  "margin-left": "0",
-                  "margin-bottom": "0"
-                },
+                "product": { "max-width": "100%", "margin-left": "0", "margin-bottom": "0" },
                 "button": {
                   "background-color": "#2d1b5e",
                   "border-radius": "7px",
@@ -933,13 +977,9 @@
               "text": { "button": "Add to cart" }
             },
             "option": {
-              "contents": {
-                "option": true
-              },
-              // Only render the Size selector — hide others after render
               "styles": {
                 "label": { "font-family": "Nunito, sans-serif", "font-weight": "700", "color": "#2d1b5e" },
-                "select": { "font-family": "Nunito, sans-serif", "border-radius": "7px", "border-color": "rgba(74,45,138,0.2)" }
+                "select": { "font-family": "Nunito, sans-serif", "border-radius": "7px" }
               }
             },
             "modalProduct": {
@@ -950,10 +990,8 @@
               "text": { "total": "Subtotal", "button": "Checkout" },
               "styles": {
                 "button": {
-                  "background-color": "#2d1b5e",
-                  "border-radius": "7px",
-                  "font-family": "Nunito, sans-serif",
-                  "font-weight": "800",
+                  "background-color": "#2d1b5e", "border-radius": "7px",
+                  "font-family": "Nunito, sans-serif", "font-weight": "800",
                   ":hover": { "background-color": "#4a2d8a" }
                 }
               }
@@ -962,19 +1000,15 @@
           }
         });
 
-        // After component renders, hide non-Size variant selectors
-        setTimeout(function() {
-          var node = document.getElementById('product-component-1791035263395');
-          if (!node) return;
-          var labels = node.querySelectorAll('.shopify-buy__option-select__label');
-          labels.forEach(function(label) {
-            var text = label.textContent.trim();
-            if (text !== 'Size') {
-              var wrapper = label.closest('.shopify-buy__option-select-wrapper') || label.parentElement;
-              if (wrapper) wrapper.style.display = 'none';
-            }
-          });
-        }, 2000);
+        // Watch for the component to render, then hide non-Size options
+        var observer = new MutationObserver(function(mutations) {
+          hideNonSizeOptions(node);
+          if (currentLang === 'hu') convertPricesToHUF(node, true);
+        });
+        observer.observe(node, { childList: true, subtree: true });
+
+        // Expose so setLang can call it
+        window.shopifyNode = node;
       });
     }
   })();
