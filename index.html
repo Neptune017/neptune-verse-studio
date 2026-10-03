@@ -67,6 +67,8 @@
     nav ul a:hover { color: var(--bright-blue); }
     .nav-cta { background: var(--deep-purple); color: var(--white) !important; padding: 0.45rem 1.1rem; border-radius: 6px; transition: background 0.2s !important; }
     .nav-cta:hover { background: var(--bright-blue) !important; color: var(--deep-purple) !important; }
+    .nav-shop { color: var(--bright-blue) !important; font-weight: 800 !important; }
+    .nav-shop:hover { color: var(--mid-purple) !important; }
 
     /* ─── HERO ─── */
     #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 9rem 2rem 4rem; position: relative; overflow: hidden; background: var(--white); }
@@ -311,6 +313,27 @@
       .about-inner { flex-direction: column; text-align: center; }
       .about-art { margin: 0 auto; }
     }
+    /* ─── SHOP ─── */
+    #shop { background: var(--off-white); }
+    #shop .section-title { color: var(--deep-purple); }
+    .shop-grid { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+    .shop-item { background: var(--white); border-radius: 14px; padding: 1.5rem; border: 2px solid transparent; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; flex: 0 0 280px; }
+    .shop-item:hover { border-color: var(--bright-blue); transform: translateY(-4px); box-shadow: 0 10px 35px rgba(0,200,240,0.13); }
+    /* Override Shopify button styles to match site */
+    #shop .shopify-buy__btn {
+      background: var(--deep-purple) !important;
+      border-radius: 7px !important;
+      font-family: 'Nunito', sans-serif !important;
+      font-weight: 800 !important;
+      font-size: 0.97rem !important;
+      padding: 0.7rem 1.5rem !important;
+      transition: background 0.2s !important;
+    }
+    #shop .shopify-buy__btn:hover { background: var(--mid-purple) !important; }
+    /* Hide unwanted variant selectors by label */
+    #shop .shopify-buy__option-select-wrapper:has(label[data-option="Double side"]),
+    #shop .shopify-buy__option-select-wrapper:has(label[data-option="Additional technique"]) { display: none !important; }
+
     /* ─── COMMISSION MODAL ─── */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 1000;
@@ -390,6 +413,7 @@
       <li><a href="#portfolio" data-en="Portfolio" data-hu="Portfólió">Portfolio</a></li>
       <li><a href="#commissions" data-en="Commissions" data-hu="Megrendelés">Commissions</a></li>
       <li><a href="#games" data-en="Games" data-hu="Játékok">Games</a></li>
+      <li><a href="#shop" data-en="Shop" data-hu="Webshop" class="nav-shop">Shop</a></li>
       <li><a href="#newsletter" data-en="Newsletter" data-hu="Hírlevél">Newsletter</a></li>
       <li><a href="#about" data-en="About" data-hu="Rólam">About</a></li>
       <li><a href="#contact" class="nav-cta" data-en="Contact" data-hu="Kapcsolat">Contact</a></li>
@@ -409,6 +433,7 @@
         <div class="hero-buttons">
           <a href="#commissions" class="btn-primary" data-en="Commission Art" data-hu="Rajz rendelés">Commission Art</a>
           <a href="#games" class="btn-outline" data-en="Our Games" data-hu="Játékaink">Our Games</a>
+          <a href="#shop" class="btn-outline" style="border-color:var(--bright-blue); color:var(--bright-blue);" data-en="🛍 Shop" data-hu="🛍 Webshop">🛍 Shop</a>
         </div>
       </div>
       <div class="hero-logo-wrap reveal">
@@ -743,6 +768,22 @@
     </div>
   </section>
 
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label" data-en="Merch & Prints" data-hu="Termékek & Nyomatok">Merch & Prints</div>
+        <h2 class="section-title" data-en="Shop" data-hu="Webshop">Shop</h2>
+        <p class="section-sub" data-en="Official Neptune-Verse merchandise — printed and shipped worldwide." data-hu="Hivatalos Neptune-Verse termékek – nyomtatva és szállítva világszerte.">Official Neptune-Verse merchandise — printed and shipped worldwide.</p>
+      </div>
+      <div class="shop-grid reveal">
+        <div class="shop-item">
+          <div id='product-component-1791035263395'></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- NEWSLETTER -->
   <section id="newsletter">
     <div class="container">
@@ -846,6 +887,99 @@
       event.currentTarget.classList.add('active');
     }
   </script>
+  <!-- SHOPIFY BUY BUTTON -->
+  <script type="text/javascript">
+  (function () {
+    var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+    if (window.ShopifyBuy) {
+      if (window.ShopifyBuy.UI) { ShopifyBuyInit(); } else { loadScript(); }
+    } else { loadScript(); }
+    function loadScript() {
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = scriptURL;
+      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(script);
+      script.onload = ShopifyBuyInit;
+    }
+    function ShopifyBuyInit() {
+      var client = ShopifyBuy.buildClient({
+        domain: 'wekdfi-9e.myshopify.com',
+        storefrontAccessToken: '7759c16b7d5db4c56913742699cbdce3',
+      });
+      ShopifyBuy.UI.onReady(client).then(function (ui) {
+        ui.createComponent('product', {
+          id: '16606122574214',
+          node: document.getElementById('product-component-1791035263395'),
+          moneyFormat: '%24%7B%7Bamount%7D%7D',
+          options: {
+            "product": {
+              "styles": {
+                "product": {
+                  "max-width": "100%",
+                  "margin-left": "0",
+                  "margin-bottom": "0"
+                },
+                "button": {
+                  "background-color": "#2d1b5e",
+                  "border-radius": "7px",
+                  "font-family": "Nunito, sans-serif",
+                  "font-weight": "800",
+                  "font-size": "0.97rem",
+                  "padding": "0.7rem 1.5rem",
+                  ":hover": { "background-color": "#4a2d8a" },
+                  ":focus": { "background-color": "#4a2d8a" }
+                }
+              },
+              "text": { "button": "Add to cart" }
+            },
+            "option": {
+              "contents": {
+                "option": true
+              },
+              // Only render the Size selector — hide others after render
+              "styles": {
+                "label": { "font-family": "Nunito, sans-serif", "font-weight": "700", "color": "#2d1b5e" },
+                "select": { "font-family": "Nunito, sans-serif", "border-radius": "7px", "border-color": "rgba(74,45,138,0.2)" }
+              }
+            },
+            "modalProduct": {
+              "contents": { "img": false, "imgWithCarousel": true, "button": false, "buttonWithQuantity": true },
+              "text": { "button": "Add to cart" }
+            },
+            "cart": {
+              "text": { "total": "Subtotal", "button": "Checkout" },
+              "styles": {
+                "button": {
+                  "background-color": "#2d1b5e",
+                  "border-radius": "7px",
+                  "font-family": "Nunito, sans-serif",
+                  "font-weight": "800",
+                  ":hover": { "background-color": "#4a2d8a" }
+                }
+              }
+            },
+            "toggle": {}
+          }
+        });
+
+        // After component renders, hide non-Size variant selectors
+        setTimeout(function() {
+          var node = document.getElementById('product-component-1791035263395');
+          if (!node) return;
+          var labels = node.querySelectorAll('.shopify-buy__option-select__label');
+          labels.forEach(function(label) {
+            var text = label.textContent.trim();
+            if (text !== 'Size') {
+              var wrapper = label.closest('.shopify-buy__option-select-wrapper') || label.parentElement;
+              if (wrapper) wrapper.style.display = 'none';
+            }
+          });
+        }, 2000);
+      });
+    }
+  })();
+  </script>
+
   <!-- COMMISSION MODAL -->
   <div class="modal-overlay" id="commissionModal" onclick="handleModalOverlayClick(event)">
     <div class="modal-box" role="dialog" aria-modal="true">
