@@ -330,8 +330,7 @@
       transition: background 0.2s !important;
     }
     #shop .shopify-buy__btn:hover { background: var(--mid-purple) !important; }
-    /* Hide unwanted variant selectors — JS handles it dynamically, CSS as backup */
-    #product-component-1791035263395 .shopify-buy__option-select-wrapper:not(:last-of-type) { display: none !important; }
+
 
     /* ─── COMMISSION MODAL ─── */
     .modal-overlay {
@@ -412,7 +411,7 @@
       <li><a href="#portfolio" data-en="Portfolio" data-hu="Portfólió">Portfolio</a></li>
       <li><a href="#commissions" data-en="Commissions" data-hu="Megrendelés">Commissions</a></li>
       <li><a href="#games" data-en="Games" data-hu="Játékok">Games</a></li>
-      <li><a href="#shop" data-en="Shop" data-hu="Webshop" class="nav-shop">Shop</a></li>
+      <li><a href="https://neptune-verse.myshopify.com" target="_blank" data-en="Shop" data-hu="Webshop" class="nav-shop">Shop</a></li>
       <li><a href="#newsletter" data-en="Newsletter" data-hu="Hírlevél">Newsletter</a></li>
       <li><a href="#about" data-en="About" data-hu="Rólam">About</a></li>
       <li><a href="#contact" class="nav-cta" data-en="Contact" data-hu="Kapcsolat">Contact</a></li>
@@ -432,7 +431,7 @@
         <div class="hero-buttons">
           <a href="#commissions" class="btn-primary" data-en="Commission Art" data-hu="Rajz rendelés">Commission Art</a>
           <a href="#games" class="btn-outline" data-en="Our Games" data-hu="Játékaink">Our Games</a>
-          <a href="#shop" class="btn-outline" style="border-color:var(--bright-blue); color:var(--bright-blue);" data-en="🛍 Shop" data-hu="🛍 Webshop">🛍 Shop</a>
+          <a href="https://neptune-verse.myshopify.com" target="_blank" class="btn-outline" style="border-color:var(--bright-blue); color:var(--bright-blue);" data-en="🛍 Shop" data-hu="🛍 Webshop">🛍 Shop</a>
         </div>
       </div>
       <div class="hero-logo-wrap reveal">
@@ -775,10 +774,8 @@
         <h2 class="section-title" data-en="Shop" data-hu="Webshop">Shop</h2>
         <p class="section-sub" data-en="Official Neptune-Verse merchandise — printed and shipped worldwide." data-hu="Hivatalos Neptune-Verse termékek – nyomtatva és szállítva világszerte.">Official Neptune-Verse merchandise — printed and shipped worldwide.</p>
       </div>
-      <div class="shop-grid reveal">
-        <div class="shop-item">
-          <div id='product-component-1791035263395'></div>
-        </div>
+      <div style="margin-top:2rem;" class="reveal">
+        <a href="https://neptune-verse.myshopify.com" target="_blank" class="btn-primary" data-en="🛍 Visit the Shop" data-hu="🛍 Webshop megnyitása">🛍 Visit the Shop</a>
       </div>
     </div>
   </section>
@@ -862,10 +859,7 @@
         el.innerHTML = val;
       });
       updatePlaceholders();
-      // Switch Shopify product price display
-      if (window.shopifyNode) {
-        convertPricesToHUF(window.shopifyNode, lang === 'hu');
-      }
+
     }
     // Screenshot slider
     let slideIndex = 0;
@@ -890,129 +884,7 @@
       event.currentTarget.classList.add('active');
     }
   </script>
-  <!-- SHOPIFY BUY BUTTON -->
-  <script type="text/javascript">
-  // Hide non-Size variant options as soon as they appear in the DOM
-  function hideNonSizeOptions(root) {
-    var labels = root.querySelectorAll('.shopify-buy__option-select__label, .shopify-buy__option-select-header');
-    labels.forEach(function(label) {
-      var text = label.textContent.trim();
-      if (text !== 'Size') {
-        // walk up to the wrapping block and hide it
-        var el = label;
-        for (var i = 0; i < 4; i++) {
-          if (!el.parentElement) break;
-          el = el.parentElement;
-          if (el.classList.contains('shopify-buy__option-select-wrapper') ||
-              el.classList.contains('shopify-buy__product__variant-selectors') ||
-              el.tagName === 'FIELDSET') {
-            el.style.setProperty('display', 'none', 'important');
-            break;
-          }
-        }
-        label.parentElement && (label.parentElement.style.setProperty('display','none','important'));
-      }
-    });
-  }
 
-  // Convert $X.XX price text to HUF on the product card
-  function convertPricesToHUF(root, toHUF) {
-    var priceEls = root.querySelectorAll('.shopify-buy__product__price, .shopify-buy__pricing, [class*="price"]');
-    priceEls.forEach(function(el) {
-      var text = el.textContent.trim();
-      if (toHUF) {
-        // store original USD if not stored yet
-        if (!el.dataset.usd) el.dataset.usd = text;
-        var match = el.dataset.usd.match(/\$?([\d,.]+)/);
-        if (match) {
-          var usd = parseFloat(match[1].replace(',',''));
-          var huf = Math.round(usd * 310 / 500) * 500;
-          el.textContent = huf.toLocaleString('hu-HU') + ' Ft';
-        }
-      } else {
-        if (el.dataset.usd) el.textContent = el.dataset.usd;
-      }
-    });
-  }
-
-  (function () {
-    var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-    if (window.ShopifyBuy) {
-      if (window.ShopifyBuy.UI) { ShopifyBuyInit(); } else { loadScript(); }
-    } else { loadScript(); }
-
-    function loadScript() {
-      var script = document.createElement('script');
-      script.async = true; script.src = scriptURL;
-      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(script);
-      script.onload = ShopifyBuyInit;
-    }
-
-    function ShopifyBuyInit() {
-      var client = ShopifyBuy.buildClient({
-        domain: 'wekdfi-9e.myshopify.com',
-        storefrontAccessToken: '7759c16b7d5db4c56913742699cbdce3',
-      });
-      ShopifyBuy.UI.onReady(client).then(function (ui) {
-        var node = document.getElementById('product-component-1791035263395');
-        ui.createComponent('product', {
-          id: '16606122574214',
-          node: node,
-          moneyFormat: '%24%7B%7Bamount%7D%7D',
-          options: {
-            "product": {
-              "styles": {
-                "product": { "max-width": "100%", "margin-left": "0", "margin-bottom": "0" },
-                "button": {
-                  "background-color": "#2d1b5e",
-                  "border-radius": "7px",
-                  "font-family": "Nunito, sans-serif",
-                  "font-weight": "800",
-                  "font-size": "0.97rem",
-                  "padding": "0.7rem 1.5rem",
-                  ":hover": { "background-color": "#4a2d8a" },
-                  ":focus": { "background-color": "#4a2d8a" }
-                }
-              },
-              "text": { "button": "Add to cart" }
-            },
-            "option": {
-              "styles": {
-                "label": { "font-family": "Nunito, sans-serif", "font-weight": "700", "color": "#2d1b5e" },
-                "select": { "font-family": "Nunito, sans-serif", "border-radius": "7px" }
-              }
-            },
-            "modalProduct": {
-              "contents": { "img": false, "imgWithCarousel": true, "button": false, "buttonWithQuantity": true },
-              "text": { "button": "Add to cart" }
-            },
-            "cart": {
-              "text": { "total": "Subtotal", "button": "Checkout" },
-              "styles": {
-                "button": {
-                  "background-color": "#2d1b5e", "border-radius": "7px",
-                  "font-family": "Nunito, sans-serif", "font-weight": "800",
-                  ":hover": { "background-color": "#4a2d8a" }
-                }
-              }
-            },
-            "toggle": {}
-          }
-        });
-
-        // Watch for the component to render, then hide non-Size options
-        var observer = new MutationObserver(function(mutations) {
-          hideNonSizeOptions(node);
-          if (currentLang === 'hu') convertPricesToHUF(node, true);
-        });
-        observer.observe(node, { childList: true, subtree: true });
-
-        // Expose so setLang can call it
-        window.shopifyNode = node;
-      });
-    }
-  })();
-  </script>
 
   <!-- COMMISSION MODAL -->
   <div class="modal-overlay" id="commissionModal" onclick="handleModalOverlayClick(event)">
