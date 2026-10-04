@@ -411,7 +411,7 @@
       <li><a href="#portfolio" data-en="Portfolio" data-hu="Portfólió">Portfolio</a></li>
       <li><a href="#commissions" data-en="Commissions" data-hu="Megrendelés">Commissions</a></li>
       <li><a href="#games" data-en="Games" data-hu="Játékok">Games</a></li>
-      <li><a href="https://neptune-verse.myshopify.com" target="_blank" data-en="Shop" data-hu="Webshop" class="nav-shop">Shop</a></li>
+      <li><a href="https://neptune-verse.myshopify.com" target="_blank" data-en="Merch Store" data-hu="Webshop" class="nav-shop">Merch Store</a></li>
       <li><a href="#newsletter" data-en="Newsletter" data-hu="Hírlevél">Newsletter</a></li>
       <li><a href="#about" data-en="About" data-hu="Rólam">About</a></li>
       <li><a href="#contact" class="nav-cta" data-en="Contact" data-hu="Kapcsolat">Contact</a></li>
@@ -431,7 +431,7 @@
         <div class="hero-buttons">
           <a href="#commissions" class="btn-primary" data-en="Commission Art" data-hu="Rajz rendelés">Commission Art</a>
           <a href="#games" class="btn-outline" data-en="Our Games" data-hu="Játékaink">Our Games</a>
-          <a href="https://neptune-verse.myshopify.com" target="_blank" class="btn-outline" style="border-color:var(--bright-blue); color:var(--bright-blue);" data-en="🛍 Shop" data-hu="🛍 Webshop">🛍 Shop</a>
+          <a href="https://neptune-verse.myshopify.com" target="_blank" class="btn-outline" style="border-color:var(--bright-blue); color:var(--bright-blue);" data-en="🛍 Merch Store" data-hu="🛍 Webshop">🛍 Merch Store</a>
         </div>
       </div>
       <div class="hero-logo-wrap reveal">
@@ -771,11 +771,11 @@
     <div class="container">
       <div class="reveal">
         <div class="section-label" data-en="Merch & Prints" data-hu="Termékek & Nyomatok">Merch & Prints</div>
-        <h2 class="section-title" data-en="Shop" data-hu="Webshop">Shop</h2>
+        <h2 class="section-title" data-en="Merch Store" data-hu="Webshop">Merch Store</h2>
         <p class="section-sub" data-en="Official Neptune-Verse merchandise — printed and shipped worldwide." data-hu="Hivatalos Neptune-Verse termékek – nyomtatva és szállítva világszerte.">Official Neptune-Verse merchandise — printed and shipped worldwide.</p>
       </div>
       <div style="margin-top:2rem;" class="reveal">
-        <a href="https://neptune-verse.myshopify.com" target="_blank" class="btn-primary" data-en="🛍 Visit the Shop" data-hu="🛍 Webshop megnyitása">🛍 Visit the Shop</a>
+        <a href="https://neptune-verse.myshopify.com" target="_blank" class="btn-primary" data-en="🛍 Visit the Merch Store" data-hu="🛍 Webshop megnyitása">🛍 Visit the Merch Store</a>
       </div>
     </div>
   </section>
@@ -883,6 +883,12 @@
       document.getElementById('char-' + name).classList.add('active');
       event.currentTarget.classList.add('active');
     }
+
+    // Auto language detection — runs after all functions defined
+    (function() {
+      const lang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+      if (lang.startsWith('hu')) setLang('hu');
+    })();
   </script>
 
 
